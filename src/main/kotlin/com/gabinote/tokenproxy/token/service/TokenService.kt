@@ -36,12 +36,15 @@ class TokenService(
 
     private fun validateRedirectUri(redirectUri: String) {
         val allowedRedirectUri = tokenProperties.allowedRedirectUri
-        if (!redirectUri.startsWith(allowedRedirectUri)) {
+        if(!allowedRedirectUri.any {
+            redirectUri.startsWith(it)
+        }){
             throw ResourceNotValid(
                 name = "redirect_uri",
                 reasons = listOf("The redirect_uri is not allowed. Allowed redirect_uri must start with $allowedRedirectUri")
             )
         }
+
     }
 
     private fun validateIdpHint(idpHint: String) {

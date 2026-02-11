@@ -2,7 +2,7 @@ pipeline {
     agent any
     environment {
         REGISTRY_URL = "${env.PRIVATE_REGISTRY_URL}"
-        APP_VERSION = '1.0.0'
+        APP_VERSION = '1.1.0'
         IMAGE_NAME = 'token-proxy-server'
 
         REGISTRY_CRED_ID = 'private-registry-auth'

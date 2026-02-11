@@ -19,7 +19,7 @@ keycloak:
   admin-client:
     realm: gabinote-test
   proxy:
-    allowed-redirect-uri: http://localhost:8080
+    allowed-redirect-uri: [http://localhost:8080, http://dev-test]
     allowed-idp-hints: [google]
 
     refresh-cookie:

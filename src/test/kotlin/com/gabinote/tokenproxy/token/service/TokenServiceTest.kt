@@ -38,7 +38,7 @@ class TokenServiceTest : ServiceTestTemplate() {
             describe("TokenService.generateIdpUri") {
                 describe("성공 케이스") {
                     context("올바른 redirectUri와 idpHint가 주어지면,") {
-                        val allowedRedirectUri = "https://example.com"
+                        val allowedRedirectUri = listOf("https://example.com")
                         val allowedIdpHints = listOf("google", "kakao")
                         val dto = RedirectIdpReqServiceDto(
                             redirectUri = "https://example.com/callback",
@@ -67,7 +67,7 @@ class TokenServiceTest : ServiceTestTemplate() {
 
                 describe("실패 케이스") {
                     context("허용되지 않은 redirectUri가 주어지면,") {
-                        val allowedRedirectUri = "https://example.com"
+                        val allowedRedirectUri = listOf("https://example.com", "https://example.org")
                         val dto = RedirectIdpReqServiceDto(
                             redirectUri = "https://malicious.com/callback",
                             codeChallenge = "test-code-challenge",
@@ -91,7 +91,7 @@ class TokenServiceTest : ServiceTestTemplate() {
                     }
 
                     context("허용되지 않은 idpHint가 주어지면,") {
-                        val allowedRedirectUri = "https://example.com"
+                        val allowedRedirectUri = listOf("https://example.com")
                         val allowedIdpHints = listOf("google", "kakao")
                         val dto = RedirectIdpReqServiceDto(
                             redirectUri = "https://example.com/callback",
@@ -122,7 +122,7 @@ class TokenServiceTest : ServiceTestTemplate() {
             describe("TokenService.exchangeToken") {
                 describe("성공 케이스") {
                     context("올바른 정보가 주어지면,") {
-                        val allowedRedirectUri = "https://example.com"
+                        val allowedRedirectUri = listOf("https://example.com", "https://example.org")
                         val dto = TokenExchangeReqServiceDto(
                             token = "auth-code",
                             verifier = "code-verifier",
@@ -153,7 +153,7 @@ class TokenServiceTest : ServiceTestTemplate() {
 
                 describe("실패 케이스") {
                     context("허용되지 않은 redirectUri가 주어지면,") {
-                        val allowedRedirectUri = "https://example.com"
+                        val allowedRedirectUri = listOf("https://example.com")
                         val dto = TokenExchangeReqServiceDto(
                             token = "auth-code",
                             verifier = "code-verifier",
